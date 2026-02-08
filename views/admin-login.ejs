@@ -1,0 +1,18 @@
+<%- include('partials/head') %>
+<section class="form-card">
+  <h3>Admin Login</h3>
+  <p>Enter the admin password to manage applications.</p>
+  <% if (error) { %>
+    <div class="notice"><%= error %></div>
+  <% } %>
+  <form method="post" action="/admin/login">
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" type="password" name="password" required />
+    </div>
+    <div class="form-actions">
+      <button class="button primary" type="submit">Login</button>
+    </div>
+  </form>
+</section>
+<%- include('partials/footer') %>

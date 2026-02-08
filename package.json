@@ -1,0 +1,16 @@
+{
+  "name": "gtit-regional-parliament-2026",
+  "version": "1.0.0",
+  "description": "GTİT Regional Parliament Simulation 2026 registration site",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.4.0",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.17.3"
+  }
+}

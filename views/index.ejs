@@ -1,0 +1,52 @@
+<%- include('partials/head') %>
+<section class="hero">
+  <div>
+    <h2>GTİT Regional Parliament Simulation 2026</h2>
+    <p><strong>“Young Leaders Shaping Tomorrow”</strong></p>
+    <p>
+      Join students from across Azerbaijan for a two-day, high-impact policy simulation.
+      Build leadership skills, debate pressing topics, and network with future changemakers.
+    </p>
+  </div>
+  <div>
+    <a class="cta" href="/apply">Apply Now</a>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat-card">
+    <h3><%= stats.students %>+</h3>
+    <p>Students</p>
+  </div>
+  <div class="stat-card">
+    <h3><%= stats.schools %>+</h3>
+    <p>Schools</p>
+  </div>
+  <div class="stat-card">
+    <h3><%= stats.cities %></h3>
+    <p>Cities</p>
+  </div>
+  <div class="stat-card">
+    <h3><%= stats.committees %></h3>
+    <p>Committees</p>
+  </div>
+  <div class="stat-card">
+    <h3><%= stats.duration %></h3>
+    <p>Event Format</p>
+  </div>
+</div>
+
+<div class="section-title">
+  <h3>Committees Preview</h3>
+  <span>Explore leadership tracks</span>
+</div>
+
+<div class="committee-grid">
+  <% committees.forEach(function(committee) { %>
+    <div class="committee-card">
+      <h4><%= committee %></h4>
+      <p>Collaborate on policy briefs and debate impactful resolutions.</p>
+    </div>
+  <% }) %>
+</div>
+<%- include('partials/footer') %>
