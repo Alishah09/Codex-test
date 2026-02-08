@@ -1,0 +1,169 @@
+<%- include('partials/head') %>
+
+<section class="form-card">
+  <div class="section-title">
+    <h3>Application Form</h3>
+    <span><strong><%= remaining %></strong> slots remaining out of <%= cap %></span>
+  </div>
+  <% if (Object.keys(errors).length) { %>
+    <div class="notice">Please correct the highlighted fields before submitting.</div>
+  <% } %>
+  <% if (typeof query !== 'undefined' && query.success) { %>
+    <div class="notice">Thank you for applying! Your submission has been received.</div>
+  <% } %>
+
+  <form method="post" action="/apply" id="application-form">
+    <div class="form-step active">
+      <h4>Student Information</h4>
+      <div class="form-grid">
+        <div class="field">
+          <label for="firstName">First Name *</label>
+          <input id="firstName" name="firstName" data-required value="<%= formData.firstName || '' %>" />
+          <div class="error"><%= errors.firstName || '' %></div>
+        </div>
+        <div class="field">
+          <label for="lastName">Last Name *</label>
+          <input id="lastName" name="lastName" data-required value="<%= formData.lastName || '' %>" />
+          <div class="error"><%= errors.lastName || '' %></div>
+        </div>
+        <div class="field">
+          <label for="email">Email *</label>
+          <input id="email" type="email" name="email" data-required value="<%= formData.email || '' %>" />
+          <div class="error"><%= errors.email || '' %></div>
+        </div>
+        <div class="field">
+          <label for="phone">Phone / WhatsApp</label>
+          <input id="phone" name="phone" value="<%= formData.phone || '' %>" />
+          <div class="error"></div>
+        </div>
+        <div class="field">
+          <label for="cityRegion">City/Region</label>
+          <select id="cityRegion" name="cityRegion">
+            <option value="">Select</option>
+            <% ['Shamkir','Qazax','Tovuz','Ganja','Baku','Other'].forEach(function(city) { %>
+              <option value="<%= city %>" <%= formData.cityRegion === city ? 'selected' : '' %>><%= city %></option>
+            <% }) %>
+          </select>
+          <div class="error"><%= errors.cityRegion || '' %></div>
+        </div>
+        <div class="field">
+          <label for="schoolName">School Name</label>
+          <input id="schoolName" name="schoolName" value="<%= formData.schoolName || '' %>" />
+          <div class="error"></div>
+        </div>
+        <div class="field">
+          <label for="grade">Grade (7–11)</label>
+          <input id="grade" name="grade" type="number" min="7" max="11" value="<%= formData.grade || '' %>" />
+          <div class="error"><%= errors.grade || '' %></div>
+        </div>
+      </div>
+      <div class="form-actions">
+        <span></span>
+        <button class="button primary" type="button" data-next>Next</button>
+      </div>
+    </div>
+
+    <div class="form-step">
+      <h4>Committee Preferences</h4>
+      <div class="form-grid">
+        <div class="field">
+          <label for="pref1">Preference #1 *</label>
+          <select id="pref1" name="pref1" data-required>
+            <option value="">Select</option>
+            <% committees.forEach(function(committee) { %>
+              <option value="<%= committee %>" <%= formData.pref1 === committee ? 'selected' : '' %>><%= committee %></option>
+            <% }) %>
+          </select>
+          <div class="error"><%= errors.pref1 || '' %></div>
+        </div>
+        <div class="field">
+          <label for="pref2">Preference #2 *</label>
+          <select id="pref2" name="pref2" data-required>
+            <option value="">Select</option>
+            <% committees.forEach(function(committee) { %>
+              <option value="<%= committee %>" <%= formData.pref2 === committee ? 'selected' : '' %>><%= committee %></option>
+            <% }) %>
+          </select>
+          <div class="error"><%= errors.pref2 || '' %></div>
+        </div>
+        <div class="field">
+          <label for="pref3">Preference #3 (optional)</label>
+          <select id="pref3" name="pref3">
+            <option value="">Select</option>
+            <% committees.forEach(function(committee) { %>
+              <option value="<%= committee %>" <%= formData.pref3 === committee ? 'selected' : '' %>><%= committee %></option>
+            <% }) %>
+          </select>
+          <div class="error"><%= errors.pref3 || '' %></div>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="button secondary" type="button" data-prev>Back</button>
+        <button class="button primary" type="button" data-next>Next</button>
+      </div>
+    </div>
+
+    <div class="form-step">
+      <h4>Experience & Motivation</h4>
+      <div class="form-grid">
+        <div class="field">
+          <label for="experienceLevel">Experience Level</label>
+          <select id="experienceLevel" name="experienceLevel">
+            <% ['None','Beginner','Intermediate','Advanced'].forEach(function(level) { %>
+              <option value="<%= level %>" <%= formData.experienceLevel === level ? 'selected' : '' %>><%= level %></option>
+            <% }) %>
+          </select>
+          <div class="error"></div>
+        </div>
+        <div class="field">
+          <label for="languagePref">Language Preference</label>
+          <select id="languagePref" name="languagePref">
+            <% ['AZ','EN'].forEach(function(lang) { %>
+              <option value="<%= lang %>" <%= formData.languagePref === lang ? 'selected' : '' %>><%= lang %></option>
+            <% }) %>
+          </select>
+          <div class="error"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="experienceDesc">Experience Description</label>
+        <textarea id="experienceDesc" name="experienceDesc"><%= formData.experienceDesc || '' %></textarea>
+        <div class="error"></div>
+      </div>
+      <div class="field">
+        <label for="motivation">Motivation *</label>
+        <textarea id="motivation" name="motivation" data-required><%= formData.motivation || '' %></textarea>
+        <div class="error"><%= errors.motivation || '' %></div>
+      </div>
+      <div class="form-actions">
+        <button class="button secondary" type="button" data-prev>Back</button>
+        <button class="button primary" type="button" data-next>Next</button>
+      </div>
+    </div>
+
+    <div class="form-step">
+      <h4>Consent</h4>
+      <div class="field">
+        <label>
+          <input type="checkbox" name="confirmAccuracy" data-required <%= formData.confirmAccuracy ? 'checked' : '' %> />
+          I confirm that all information provided is accurate.
+        </label>
+        <div class="error"><%= errors.confirmAccuracy || '' %></div>
+      </div>
+      <div class="field">
+        <label>
+          <input type="checkbox" name="agreeContact" data-required <%= formData.agreeContact ? 'checked' : '' %> />
+          I agree to be contacted about the GTİT Regional Parliament Simulation 2026.
+        </label>
+        <div class="error"><%= errors.agreeContact || '' %></div>
+      </div>
+      <div class="form-actions">
+        <button class="button secondary" type="button" data-prev>Back</button>
+        <button class="button primary" type="submit">Submit Application</button>
+      </div>
+    </div>
+  </form>
+</section>
+
+<script src="/apply.js"></script>
+<%- include('partials/footer') %>
