@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4-Stroke Piston Engine Animation</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --metal: #b9c3cf;
+      --metal-dark: #738191;
+      --cyl-wall: #dde4eb;
+      --piston: #c4ccd6;
+      --rod: #9aa7b5;
+      --crank: #7f8d9d;
+      --intake: #50b8ff;
+      --power-a: #ffd44d;
+      --power-b: #ff8f2b;
+      --exhaust: #9ba3ad;
+      --text: #eaf1f8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background: radial-gradient(1200px 700px at 50% 20%, #202835 0%, var(--bg) 45%, #0a0c0f 100%);
+    }
+
+    .wrap {
+      width: min(900px, 94vw);
+      padding: 1rem 1rem 0.8rem;
+      border: 1px solid #2a3442;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #121922, #0f151d);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .label {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    .phase-pill {
+      fill: rgba(11, 16, 22, 0.95);
+      stroke: #2d3b4a;
+      stroke-width: 1;
+    }
+
+    .legend {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      gap: 1rem;
+      margin: 0.35rem 0 0.1rem;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: #d9e4ef;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 0.4rem;
+      position: relative;
+      top: 1px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <svg viewBox="0 0 900 620" aria-label="Animated 4-stroke piston engine in cross-section">
+      <defs>
+        <linearGradient id="metalGrad" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#d6dde5" />
+          <stop offset="100%" stop-color="#a8b4c1" />
+        </linearGradient>
+        <linearGradient id="cylinderGrad" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0%" stop-color="#f4f7fb" />
+          <stop offset="50%" stop-color="#d6dee7" />
+          <stop offset="100%" stop-color="#f4f7fb" />
+        </linearGradient>
+        <radialGradient id="fireGrad" cx="50%" cy="55%" r="65%">
+          <stop offset="0%" stop-color="#fff2a8" />
+          <stop offset="45%" stop-color="#ffd44d" />
+          <stop offset="100%" stop-color="#ff8f2b" />
+        </radialGradient>
+      </defs>
+
+      <text x="450" y="42" text-anchor="middle" font-size="30" font-weight="700" fill="#e8f1fb">4-Stroke Piston Engine (Cross-Section)</text>
+
+      <rect x="360" y="86" width="180" height="300" rx="18" fill="url(#cylinderGrad)" stroke="#7f8b97" stroke-width="6" />
+      <rect id="gas" x="374" y="120" width="152" height="170" rx="10" fill="#4fb8ff" fill-opacity="0.25" />
+
+      <rect id="piston" x="376" y="190" width="148" height="68" rx="10" fill="url(#metalGrad)" stroke="#6d7a88" stroke-width="3" />
+      <line id="pistonPin" x1="416" y1="224" x2="484" y2="224" stroke="#718091" stroke-width="8" stroke-linecap="round" />
+
+      <rect x="328" y="94" width="58" height="18" rx="6" fill="#2d4056" stroke="#4f6378" />
+      <text x="357" y="88" text-anchor="middle" fill="#9ecbff" font-size="13">Intake</text>
+      <rect x="514" y="94" width="58" height="18" rx="6" fill="#44484d" stroke="#636a74" />
+      <text x="543" y="88" text-anchor="middle" fill="#c5cbd3" font-size="13">Exhaust</text>
+
+      <rect id="intakeFlow" x="330" y="95" width="150" height="14" rx="7" fill="#50b8ff" opacity="0" />
+      <rect id="exhaustFlow" x="420" y="95" width="150" height="14" rx="7" fill="#9ba3ad" opacity="0" />
+
+      <ellipse id="combustion" cx="450" cy="165" rx="58" ry="38" fill="url(#fireGrad)" opacity="0" />
+
+      <line id="rod" x1="450" y1="224" x2="450" y2="420" stroke="#99a6b4" stroke-width="16" stroke-linecap="round" />
+      <circle id="smallEnd" cx="450" cy="224" r="14" fill="#7e8c9b" />
+      <circle id="bigEnd" cx="450" cy="420" r="17" fill="#7e8c9b" />
+
+      <circle cx="450" cy="420" r="92" fill="none" stroke="#3e4a58" stroke-width="8" opacity="0.55" />
+      <circle id="crankThrow" cx="450" cy="420" r="16" fill="#adb8c5" />
+      <line id="crankArm" x1="450" y1="420" x2="450" y2="420" stroke="#7f8d9d" stroke-width="12" stroke-linecap="round" />
+      <circle cx="450" cy="420" r="26" fill="#ced7e1" stroke="#7d8895" stroke-width="4" />
+
+      <rect x="250" y="505" width="400" height="24" rx="8" fill="#2f3946" stroke="#4e5a69" />
+
+      <g transform="translate(300 550)">
+        <rect class="phase-pill" width="300" height="42" rx="12" />
+        <text id="phaseText" class="label" x="150" y="27" text-anchor="middle" fill="#50b8ff">Stroke: Intake</text>
+      </g>
+    </svg>
+
+    <div class="legend">
+      <span><i class="dot" style="background:#50b8ff"></i>Intake air</span>
+      <span><i class="dot" style="background:linear-gradient(90deg,#ffd44d,#ff8f2b)"></i>Combustion power</span>
+      <span><i class="dot" style="background:#9ba3ad"></i>Exhaust gas</span>
+    </div>
+  </div>
+
+  <script>
+    const piston = document.getElementById('piston');
+    const pistonPin = document.getElementById('pistonPin');
+    const rod = document.getElementById('rod');
+    const smallEnd = document.getElementById('smallEnd');
+    const bigEnd = document.getElementById('bigEnd');
+    const crankThrow = document.getElementById('crankThrow');
+    const crankArm = document.getElementById('crankArm');
+    const gas = document.getElementById('gas');
+    const intakeFlow = document.getElementById('intakeFlow');
+    const exhaustFlow = document.getElementById('exhaustFlow');
+    const combustion = document.getElementById('combustion');
+    const phaseText = document.getElementById('phaseText');
+
+    const cx = 450;
+    const cy = 420;
+    const r = 80;      // crank radius
+    const L = 220;     // connecting rod length
+    const cycleMs = 8000; // 720° / full 4-stroke cycle
+
+    const yTop = cy - r - L;
+    const gasTop = 120;
+
+    function animate(now) {
+      const t = (now % cycleMs) / cycleMs;
+      const theta = t * Math.PI * 4; // two crank revolutions
+
+      const kx = cx + r * Math.sin(theta);
+      const ky = cy - r * Math.cos(theta);
+      const dx = kx - cx;
+      const wy = ky - Math.sqrt(Math.max(0, L * L - dx * dx));
+
+      const pistonY = wy - 34;
+      const pinY = wy;
+
+      piston.setAttribute('y', pistonY.toFixed(2));
+      pistonPin.setAttribute('y1', pinY.toFixed(2));
+      pistonPin.setAttribute('y2', pinY.toFixed(2));
+
+      rod.setAttribute('x1', cx.toFixed(2));
+      rod.setAttribute('y1', pinY.toFixed(2));
+      rod.setAttribute('x2', kx.toFixed(2));
+      rod.setAttribute('y2', ky.toFixed(2));
+      smallEnd.setAttribute('cx', cx.toFixed(2));
+      smallEnd.setAttribute('cy', pinY.toFixed(2));
+      bigEnd.setAttribute('cx', kx.toFixed(2));
+      bigEnd.setAttribute('cy', ky.toFixed(2));
+
+      crankThrow.setAttribute('cx', kx.toFixed(2));
+      crankThrow.setAttribute('cy', ky.toFixed(2));
+      crankArm.setAttribute('x1', cx.toFixed(2));
+      crankArm.setAttribute('y1', cy.toFixed(2));
+      crankArm.setAttribute('x2', kx.toFixed(2));
+      crankArm.setAttribute('y2', ky.toFixed(2));
+
+      const chamberH = Math.max(18, pinY - gasTop - 34);
+      gas.setAttribute('height', chamberH.toFixed(2));
+
+      const phase = Math.floor(theta / Math.PI) % 4;
+      const phaseProg = (theta % Math.PI) / Math.PI;
+
+      intakeFlow.setAttribute('opacity', '0');
+      exhaustFlow.setAttribute('opacity', '0');
+      combustion.setAttribute('opacity', '0');
+
+      if (phase === 0) {
+        phaseText.textContent = 'Stroke: Intake';
+        phaseText.setAttribute('fill', '#50b8ff');
+        gas.setAttribute('fill', '#50b8ff');
+        gas.setAttribute('fill-opacity', (0.18 + 0.23 * phaseProg).toFixed(3));
+        intakeFlow.setAttribute('opacity', (0.2 + 0.8 * Math.abs(Math.sin(phaseProg * Math.PI))).toFixed(3));
+      } else if (phase === 1) {
+        phaseText.textContent = 'Stroke: Compression';
+        phaseText.setAttribute('fill', '#9cc7f7');
+        gas.setAttribute('fill', '#7fb8f0');
+        gas.setAttribute('fill-opacity', (0.42 - 0.2 * phaseProg).toFixed(3));
+      } else if (phase === 2) {
+        phaseText.textContent = 'Stroke: Power';
+        phaseText.setAttribute('fill', '#ffb347');
+        gas.setAttribute('fill', '#ffb347');
+        gas.setAttribute('fill-opacity', (0.26 + 0.15 * Math.sin(phaseProg * Math.PI)).toFixed(3));
+        const burst = Math.exp(-7 * phaseProg) + 0.22 * Math.sin(phaseProg * Math.PI);
+        combustion.setAttribute('opacity', Math.max(0, Math.min(1, burst)).toFixed(3));
+      } else {
+        phaseText.textContent = 'Stroke: Exhaust';
+        phaseText.setAttribute('fill', '#c9d0d8');
+        gas.setAttribute('fill', '#9ba3ad');
+        gas.setAttribute('fill-opacity', (0.33 - 0.2 * phaseProg).toFixed(3));
+        exhaustFlow.setAttribute('opacity', (0.2 + 0.8 * Math.abs(Math.sin(phaseProg * Math.PI))).toFixed(3));
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
